@@ -16,7 +16,7 @@
 "link": "pages/quran.html"
 },
 {
-"active": true,
+"active": false,
 "name": "কুরআন অনুবাদ",
 "iconUrl": "https://islamic-content.sgp1.digitaloceanspaces.com/Content/Dua/icons/Services/ALQuran.png",
 "link": "pages/quran-translation.html"
