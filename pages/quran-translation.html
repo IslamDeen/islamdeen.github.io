@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
     <meta name="theme-color" id="meta-theme" content="#ffffff">
-    <title>আল কুরআন</title>
+    <title>আল কুরআন অনুবাদ</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Amiri:wght@400&display=swap" rel="stylesheet">
 
     <!-- ফ্লিকারমুক্ত ডার্ক মোড ইনিশিয়ালাইজেশন -->
     <script>
@@ -27,6 +27,7 @@
     </script>
 
     <style>
+        /* মিনিমাল ব্ল্যাক অ্যান্ড হোয়াইট ডিজাইন */
         :root {
             --bg: #f8f8f9;
             --surface: #ffffff;
@@ -84,7 +85,7 @@
         button { border: 0; background: none; padding: 0; cursor: pointer; }
         button:focus-visible, input:focus-visible { outline: 1.5px solid var(--border-strong); outline-offset: 1px; }
         .hidden { display: none !important; }
-        .ar { font-family: "Amiri", serif; direction: rtl; line-height: 1.75; }
+        .ar { font-family: "Amiri", serif; direction: rtl; font-weight: 400; line-height: 1.7; }
         .num { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
         .press { transition: transform .1s ease, opacity .12s ease, border-color .15s ease; }
         .press:active { transform: scale(.96); }
@@ -95,7 +96,7 @@
         /* শুধু বাংলা মোডে আয়াতের আরবি অংশ হাইড (বিসমিল্লাহ কার্ড সর্বদা আরবি+বাংলা দেখাবে) */
         body.bn-only .ar-block { display: none !important; }
 
-        /* প্রফেশনাল স্টিকি হেডার */
+        /* স্টিকি হেডার */
         .hdr {
             position: sticky; top: 0; z-index: 40;
             width: 100%;
@@ -110,15 +111,15 @@
             height: var(--hdr-h);
             padding-left: max(var(--pad-x), env(safe-area-inset-left));
             padding-right: max(var(--pad-x), env(safe-area-inset-right));
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
         .hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
         .hdr-title {
             margin: 0;
-            font-size: 15.5px; font-weight: 700; letter-spacing: -.01em;
+            font-size: 15px; font-weight: 700; letter-spacing: -.01em;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .hdr-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
         .icon-btn {
             height: 30px; min-width: 30px; padding: 0 8px;
@@ -140,14 +141,14 @@
             border: 1px solid var(--border);
         }
         .seg button {
-            padding: 3.5px 9px; border-radius: 7px;
-            font-size: 11.5px; font-weight: 500;
+            padding: 3.5px 8px; border-radius: 7px;
+            font-size: 11px; font-weight: 500;
             color: var(--muted); white-space: nowrap;
             transition: background-color .15s ease, color .15s ease;
         }
         .seg button.on { background: var(--inv-bg); color: var(--inv-text); font-weight: 600; }
 
-        /* স্টিকি ট্যাব ও সার্চ সাব-বার */
+        /* স্টিকি ট্যাব ও সার্চ বার */
         .subbar {
             position: sticky;
             top: calc(var(--hdr-h) + env(safe-area-inset-top));
@@ -186,7 +187,7 @@
         .search-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
         .search-clr { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 
-        /* তালিকা কন্টেইনার (সব স্ক্রিনে সুন্দরভাবে অটো-অ্যাডজাস্ট) */
+        /* তালিকা কন্টেইনার */
         .list-area {
             width: 100%;
             max-width: var(--list-max);
@@ -217,16 +218,9 @@
             font-size: 12px; font-weight: 600; color: var(--text); flex-shrink: 0;
         }
         .card-info { min-width: 0; flex: 1; }
-        .card-name-row { display: flex; align-items: center; gap: 6px; }
         .card-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-        .pill {
-            font-size: 10.5px; font-weight: 600;
-            padding: 1.5px 7px; border-radius: 6px;
-            background: var(--subtle); border: 1px solid var(--border);
-            color: var(--text); white-space: nowrap; flex-shrink: 0;
-        }
-        .card-ar { font-size: 19px; color: var(--text); flex-shrink: 0; opacity: .92; }
+        .card-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .card-ar { font-size: 19px; color: var(--text); flex-shrink: 0; opacity: .9; line-height: 1.5; }
 
         .hist-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .hist-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
@@ -234,7 +228,7 @@
         .hist-clr:hover { color: var(--text); border-color: var(--border-hover); }
         .empty { text-align: center; padding: 54px 16px; color: var(--muted); font-size: 13.5px; }
 
-        /* প্রফেশনাল রিডার ভিউ */
+        /* রিডার ভিউ */
         .reader-wrap { width: 100%; }
         .reader-bar {
             position: sticky;
@@ -249,18 +243,17 @@
             max-width: var(--read-max);
             margin: 0 auto;
             padding: 8px max(var(--pad-x), env(safe-area-inset-right)) 8px max(var(--pad-x), env(safe-area-inset-left));
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            text-align: center;
         }
-        .reader-mid { text-align: center; min-width: 0; flex: 1; }
         .reader-t { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .reader-s { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .reader-s { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 
         .verses {
             width: 100%;
             max-width: var(--read-max);
             margin: 0 auto;
             padding: 12px max(var(--pad-x), env(safe-area-inset-right)) 18px max(var(--pad-x), env(safe-area-inset-left));
-            display: flex; flex-direction: column; gap: 9px;
+            display: flex; flex-direction: column; gap: 10px;
         }
         .chap-div {
             display: flex; align-items: center; justify-content: space-between;
@@ -274,17 +267,20 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 11px;
-            padding: 12px 14px;
+            padding: 13px 15px;
             cursor: pointer;
             box-shadow: var(--shadow-sm);
             transition: background-color .16s ease, border-color .16s ease;
         }
         .v-card:hover { border-color: var(--border-hover); }
         .v-card.active { background: var(--active-bg); border-color: var(--border-strong); }
-        .v-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
-        .v-card.active .v-pill { background: var(--inv-bg); color: var(--inv-text); border-color: var(--inv-bg); }
-        .v-play-ico { color: var(--muted); opacity: .45; }
-        .v-card.active .v-play-ico { opacity: 1; color: var(--text); }
+        .v-num {
+            display: inline-block;
+            font-size: 11px; font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .v-card.active .v-num { color: var(--text); }
 
         .bis-card { text-align: center; padding: 14px 16px; }
 
@@ -302,7 +298,7 @@
             mix-blend-mode: screen;
             filter: grayscale(1) invert(1) brightness(1.16) contrast(1.22);
         }
-        .fb-text { margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.75; color: var(--text); }
+        .fb-text { margin: 0; font-size: clamp(14.5px, 1.5vw, 16px); line-height: 1.8; color: var(--text); user-select: text; }
 
         /* মিনিমাল ফ্লোটিং প্লেয়ার */
         .player {
@@ -341,14 +337,12 @@
         .p-ctrl { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
         .p-btn { width: 27px; height: 27px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; color: inherit; opacity: .78; }
         .p-btn:hover { opacity: 1; }
-        .p-btn.on { opacity: 1; background: rgba(128, 128, 128, .28); }
-        .p-spd { width: auto; padding: 0 5px; font-size: 10.5px; font-weight: 600; }
         .p-play { width: 32px; height: 32px; border-radius: 50%; background: var(--inv-text); color: var(--inv-bg); display: inline-flex; align-items: center; justify-content: center; margin: 0 2px; }
 
         /* মিনিমাল স্লিপ টাইমার শিট */
         .modal {
             position: fixed; inset: 0; z-index: 60;
-            background: rgba(0, 0, 0, .45);
+            background: rgba(0, 0, 0, .42);
             backdrop-filter: blur(2px);
             display: flex; align-items: flex-end; justify-content: center;
         }
@@ -360,68 +354,74 @@
             padding: 15px 15px calc(15px + env(safe-area-inset-bottom));
             box-shadow: var(--shadow-lg);
         }
-        .sh-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+        .sh-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .sh-title { font-size: 13.5px; font-weight: 700; }
         .sh-active {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 8px 10px; margin-bottom: 10px;
-            border-radius: 8px; background: var(--subtle); border: 1px solid var(--border);
+            padding: 7px 10px; margin-bottom: 10px;
+            border-radius: 9px; background: var(--subtle); border: 1px solid var(--border);
         }
-        .sh-cd { font-size: 14px; font-weight: 700; }
+        .sh-cd { font-size: 15px; font-weight: 700; }
         .sh-acts { display: flex; gap: 5px; }
         .sh-mini { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
         .sh-mini.stop { background: var(--inv-bg); color: var(--inv-text); border-color: var(--inv-bg); }
 
         .presets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 9px; }
-        .presets button { padding: 6.5px 0; border-radius: 7px; background: var(--subtle); border: 1px solid var(--border); font-size: 11.5px; font-weight: 600; }
+        .presets button {
+            padding: 7px 0; border-radius: 8px;
+            background: var(--subtle); border: 1px solid var(--border);
+            font-size: 12px; font-weight: 600;
+        }
         .presets button:hover, .presets button.on { background: var(--inv-bg); color: var(--inv-text); border-color: var(--inv-bg); }
 
         .custom-row { display: flex; gap: 6px; }
-        .custom-row input { flex: 1; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 12px; outline: none; }
-        .custom-row input:focus { border-color: var(--border-strong); }
-        .custom-row button { padding: 0 14px; height: 34px; border-radius: 8px; background: var(--inv-bg); color: var(--inv-text); font-size: 12px; font-weight: 600; }
+        .custom-row input {
+            flex: 1; height: 34px; padding: 0 10px;
+            border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+            font-size: 12.5px; outline: none;
+        }
+        .custom-row input:focus { border-color: var(--border-strong); background: var(--surface); }
+        .custom-row button {
+            padding: 0 14px; border-radius: 8px;
+            background: var(--inv-bg); color: var(--inv-text);
+            font-size: 12px; font-weight: 600;
+        }
 
         .ico-sun { display: none; }
         .dark .ico-moon { display: none; }
         .dark .ico-sun { display: block; }
 
-        /* অতি ছোট ফোনের জন্য ওভারফ্লো-মুক্ত অ্যাডজাস্টমেন্ট */
+        /* সব স্ক্রিনের জন্য রেসপনসিভ অপটিমাইজেশন */
         @media (max-width: 360px) {
             .hdr-title { font-size: 13.5px; }
             .seg button { padding: 3px 6px; font-size: 10.5px; }
-            .icon-btn { min-width: 28px; height: 28px; padding: 0 5px; }
+            .icon-btn { height: 28px; min-width: 28px; padding: 0 6px; }
             .icon-btn.round { width: 28px; }
         }
-
-        /* ট্যাবলেট ও ডেস্কটপে সুষম ও প্রফেশনাল গ্রিড */
-        @media (min-width: 600px) {
-            .grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-        }
-        @media (min-width: 720px) {
-            .subbar-in { flex-direction: row; align-items: center; }
-            .tabs { width: 280px; flex-shrink: 0; }
-            .verses { gap: 11px; }
-            .v-card { padding: 15px 20px; }
+        @media (min-width: 640px) {
             .modal { align-items: center; padding: 16px; }
-            .sheet { border-radius: 14px; padding: 15px; }
+            .sheet { border-radius: 16px; padding: 16px; }
+            .subbar-in { flex-direction: row; align-items: center; gap: 12px; }
+            .tabs { width: 290px; flex-shrink: 0; }
+            .grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .v-card { padding: 15px 18px; }
         }
-        @media (min-width: 980px) {
+        @media (min-width: 1024px) {
             :root { --hdr-h: 52px; }
             .grid-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-            .v-card { padding: 16px 22px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- স্টিকি হেডার (স্থায়ী ব্যাক বাটনসহ) -->
+    <!-- স্টিকি হেডার (বাম পাশে স্থায়ী ব্যাক বাটন + ডান পাশে বাংলা / আরবি+বাংলা, স্লিপ টাইমার ও ডার্ক মোড) -->
     <header class="hdr">
         <div class="hdr-in">
             <div class="hdr-left">
-                <button id="btn-back" class="icon-btn round press" onclick="navigateBack()" aria-label="মূল পেজে ফিরে যান" title="ফিরে যান">
+                <button id="btn-back" class="icon-btn round press" onclick="navigateBack()" aria-label="মূল পেজে ফিরে যান" title="মূল পেজে ফিরে যান">
                     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <h1 id="header-title" class="hdr-title">আল কুরআন</h1>
+                <h1 id="header-title" class="hdr-title">আল কুরআন অনুবাদ</h1>
             </div>
 
             <div class="hdr-right">
@@ -432,10 +432,10 @@
 
                 <button id="btn-sleep" class="icon-btn press" onclick="openSleepModal()" aria-label="স্লিপ টাইমার" title="স্লিপ টাইমার">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span id="hdr-sleep-txt" class="num hidden"></span>
+                    <span id="hdr-sleep-txt" class="hidden num"></span>
                 </button>
 
-                <button class="icon-btn press" onclick="toggleTheme()" aria-label="থিম পরিবর্তন" title="থিম পরিবর্তন">
+                <button class="icon-btn round press" onclick="toggleTheme()" aria-label="ডার্ক মোড" title="ডার্ক মোড">
                     <svg class="ico-moon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                     <svg class="ico-sun" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 </button>
@@ -443,7 +443,7 @@
         </div>
     </header>
 
-    <!-- তালিকা ভিউ -->
+    <!-- মেইন তালিকা ভিউ -->
     <main id="main-container">
         <div class="subbar">
             <div class="subbar-in">
@@ -452,13 +452,13 @@
                         <span>রিসেন্ট</span>
                         <span id="recent-cnt" class="tab-cnt num hidden">0</span>
                     </button>
-                    <button id="tab-surah" onclick="switchTab('surah')">সূরা</button>
+                    <button id="tab-surah" class="on" onclick="switchTab('surah')">সূরা</button>
                     <button id="tab-para" onclick="switchTab('para')">পারা</button>
                 </div>
 
                 <div id="search-wrap" class="search-box">
                     <svg class="search-ico" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="সূরা বা নম্বর খুঁজুন (যেমন: ফাতিহা, Yasin, 36)...">
+                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="সূরা বা নম্বর খুঁজুন (যেমন: ইয়াসীন, Yasin, 36)...">
                     <button id="search-clear" class="search-clr hidden" onclick="clearSearch()" aria-label="মুছুন">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
@@ -466,7 +466,7 @@
             </div>
         </div>
 
-        <!-- রিসেন্ট -->
+        <!-- রিসেন্ট ট্যাব -->
         <section id="view-home" class="list-area hidden">
             <div id="hist-bar" class="hist-bar hidden">
                 <span class="hist-lbl">সর্বশেষ পঠিত</span>
@@ -476,12 +476,12 @@
             <div id="empty-history" class="empty hidden">কোনো রিসেন্ট হিস্ট্রি নেই</div>
         </section>
 
-        <!-- সূরা -->
+        <!-- সূরা ট্যাব -->
         <section id="view-surah" class="list-area">
             <div id="surah-list" class="grid-list"></div>
         </section>
 
-        <!-- পারা -->
+        <!-- পারা ট্যাব -->
         <section id="view-para" class="list-area hidden">
             <div id="para-list" class="grid-list"></div>
         </section>
@@ -491,20 +491,17 @@
     <main id="reader-container" class="reader-wrap hidden">
         <div class="reader-bar">
             <div class="reader-bar-in">
-                <span id="rdr-rev" class="pill">মাক্কী</span>
-                <div class="reader-mid">
-                    <div id="rdr-title" class="reader-t">ফাতিহা</div>
-                    <div id="rdr-sub" class="reader-s">Al-Fatihah</div>
-                </div>
-                <span id="rdr-cnt" class="pill num">7 আয়াত</span>
+                <div id="rdr-title" class="reader-t">ফাতিহা</div>
+                <div id="rdr-sub" class="reader-s">মাক্কী · 7 আয়াত</div>
             </div>
         </div>
+
         <div id="verses-container" class="verses"></div>
     </main>
 
-    <!-- মিনিমাল ফ্লোটিং প্লেয়ার -->
+    <!-- মিনিমাল ফ্লোটিং অডিও প্লেয়ার -->
     <div id="player" class="player">
-        <div class="p-prog-hit" onclick="seekClick(event)" title="অডিও টেনে নিন">
+        <div class="p-prog-hit" onclick="seekClick(event)">
             <div class="p-prog-track"><div id="p-fill" class="p-prog-fill"></div></div>
         </div>
         <div class="p-row">
@@ -514,18 +511,13 @@
                     <div id="p-title" class="p-title">ফাতিহা</div>
                     <div class="p-sub">
                         <span id="p-sub" class="num">আয়াত 1</span>
-                        <span id="p-phase" class="p-tag">আরবি</span>
+                        <span id="p-phase" class="p-tag">বাংলা</span>
                         <span id="p-status" class="hidden">লোডিং...</span>
                         <span id="p-sleep" class="p-tag num hidden" onclick="event.stopPropagation(); openSleepModal();"></span>
                     </div>
                 </div>
             </div>
-
             <div class="p-ctrl">
-                <button id="btn-spd" class="p-btn p-spd num press" onclick="cycleSpeed()" aria-label="গতি">1x</button>
-                <button id="btn-rep" class="p-btn press" onclick="toggleRepeat()" aria-label="রিপিট">
-                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                </button>
                 <button class="p-btn press" onclick="playPrev()" aria-label="পূর্ববর্তী">
                     <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                 </button>
@@ -581,8 +573,8 @@
 
     <script>
         /* =====================================================================
-           ১. বাংলাদেশ সরকারের ওয়েবসাইট (www.quran.gov.bd) সোর্স ও যাচাইকৃত সূরা তালিকা
-              - ১১৪ সূরা, মোট ৬২৩৬ আয়াত, ৮৬ মাক্কী ও ২৮ মাদানী (মুসহাফ আল-মাদীনাহ/ইসলামিক ফাউন্ডেশন)
+           ১. বাংলাদেশ সরকারের ওয়েবসাইট (www.quran.gov.bd) সোর্স ও অফিসিয়াল সূরা তালিকা
+              - ১১৪ সূরা, মোট ৬২৩৬ আয়াত, ৮৬ মাক্কী ও ২৮ মাদানী (ইসলামিক ফাউন্ডেশন)
            ===================================================================== */
         const GOV = 'https://www.quran.gov.bd/quran';
         const bnAudio = (s, a) => `${GOV}/Sound/bangla/${s}/${s}-${a}.mp3`;
@@ -680,16 +672,13 @@
             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { mem[k] = v; } }
         };
 
-        const SPEEDS = [1, 1.25, 1.5, 0.75];
-        const HIST_KEY = 'qh_gov_v8';
+        const HIST_KEY = 'qh_gov_v9';
         const $ = id => document.getElementById(id);
 
         const st = {
             paras: [],
             tab: 'surah',
             mode: (() => { try { return localStorage.getItem('q_play_mode') || 'ar_bn'; } catch { return 'ar_bn'; } })(),
-            speed: (() => { try { const v = parseFloat(localStorage.getItem('q_speed')); return SPEEDS.includes(v) ? v : 1; } catch { return 1; } })(),
-            repeat: false,
             queue: [],
             pIdx: -1,
             steps: [],
@@ -709,8 +698,7 @@
         };
 
         /* =====================================================================
-           ২. রক-সলিড ব্যাকগ্রাউন্ড অডিও ইঞ্জিন (ডুয়াল-ডেক + সাইলেন্ট WAV অ্যাঙ্কর + MediaSession)
-              - ব্রাউজার মিনিমাইজ বা স্ক্রিন লক করলেও ট্র্যাক বদলানোর সময় অডিও বন্ধ হবে না
+           ২. ব্যাকগ্রাউন্ড ও লক-স্ক্রিন অডিও ইঞ্জিন (ডুয়াল-ডেক + সাইলেন্ট অ্যাঙ্কর)
            ===================================================================== */
         const decks = [$('deck-0'), $('deck-1')];
         const bgAnchor = $('bg-anchor');
@@ -725,7 +713,6 @@
         const curDeck = () => decks[activeIdx];
         const altDeck = () => decks[1 - activeIdx];
 
-        // ১ সেকেন্ডের বৈধ নিঃশব্দ ৮-বিট PCM WAV (৮ কিলোবাইট, শূন্য ক্লিক/পপ)
         function createSilentWavUrl() {
             const sr = 8000, len = sr, buf = new ArrayBuffer(44 + len), v = new DataView(buf);
             const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
@@ -738,7 +725,6 @@
             return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
         }
 
-        // লক-স্ক্রিন মিডিয়া নোটিফিকেশনের জন্য মিনিমাল আইকন তৈরি (Android/iOS ফোরগ্রাউন্ড প্রায়োরিটি নিশ্চিত করে)
         function createMediaArtwork() {
             try {
                 const c = document.createElement('canvas');
@@ -773,20 +759,23 @@
             } catch {}
         }
 
-        // ইউজার ক্লিকের ভেতর থেকেই দুটি ডেক ও ব্যাকগ্রাউন্ড অ্যাঙ্কর আনলক করা (iOS/Android অটোপ্লে সুরক্ষা)
         function unlockAudioSession() {
             setBgAnchor(true);
             if (audioUnlocked) return;
             audioUnlocked = true;
-            try {
-                const alt = altDeck();
-                if (!alt.src) {
-                    alt.src = silentWavUrl;
-                    alt.volume = 0.01;
-                    const pr = alt.play();
-                    if (pr) pr.then(() => { alt.pause(); alt.volume = 1; }).catch(() => { alt.volume = 1; });
-                }
-            } catch {}
+            const sUrl = silentWavUrl;
+            decks.forEach(d => {
+                try {
+                    if (!d.src) {
+                        d.src = sUrl;
+                        d.volume = 0.01;
+                        const pr = d.play();
+                        if (pr) pr.then(() => {
+                            if (d.src === sUrl) { d.pause(); d.volume = 1; }
+                        }).catch(() => { d.volume = 1; });
+                    }
+                } catch {}
+            });
         }
 
         async function setWake(on) {
@@ -805,23 +794,23 @@
             try {
                 navigator.mediaSession.setPositionState({
                     duration: d.duration,
-                    playbackRate: d.playbackRate || 1,
+                    playbackRate: 1,
                     position: Math.min(d.currentTime || 0, d.duration)
                 });
             } catch {}
         }
 
         /* =====================================================================
-           ৩. সব স্ক্রিন সাইজের জন্য ইউনিফর্ম ও স্পষ্ট ইমেজ স্কেলিং
+           ৩. quran.gov.bd ইমেজ ইউনিফর্ম স্কেলিং (ছোট ও বড় সব আয়াত এক সমান সাইজ)
            ===================================================================== */
-        const refW = { bn: 580, ar: 590 };
+        const refW = { bn: 580, ar: 600 };
 
         function probeWidths() {
-            [['bn', bnImg(2, 255)], ['ar', arImg(2, 255)]].forEach(([k, src]) => {
+            [['bn', bnImg(1, 7)], ['ar', arImg(1, 7)]].forEach(([k, src]) => {
                 const im = new Image();
                 im.referrerPolicy = 'no-referrer';
                 im.onload = () => {
-                    if (im.naturalWidth >= 420 && im.naturalWidth <= 900) {
+                    if (im.naturalWidth >= 380 && im.naturalWidth <= 900) {
                         refW[k] = im.naturalWidth;
                         rescaleAll(k);
                     }
@@ -865,7 +854,7 @@
         window.addEventListener('orientationchange', () => setTimeout(() => rescaleAll(), 160));
 
         /* =====================================================================
-           ৪. থিম, ভাষা মোড, স্পিড ও রিপিট
+           ৪. থিম, ভাষা মোড (বাংলা / আরবি+বাংলা) ও সিকবার
            ===================================================================== */
         function toggleTheme() {
             const dark = document.documentElement.classList.toggle('dark');
@@ -900,25 +889,6 @@
             requestAnimationFrame(() => rescaleAll());
         }
 
-        function cycleSpeed() {
-            st.speed = SPEEDS[(SPEEDS.indexOf(st.speed) + 1) % SPEEDS.length];
-            decks.forEach(d => { d.playbackRate = st.speed; });
-            try { localStorage.setItem('q_speed', String(st.speed)); } catch {}
-            updateSpeedUI();
-            updatePositionState(curDeck());
-        }
-
-        function updateSpeedUI() {
-            const b = $('btn-spd');
-            b.textContent = st.speed + 'x';
-            b.classList.toggle('on', st.speed !== 1);
-        }
-
-        function toggleRepeat() {
-            st.repeat = !st.repeat;
-            $('btn-rep').classList.toggle('on', st.repeat);
-        }
-
         function seekClick(e) {
             const d = curDeck();
             if (!d.duration || isNaN(d.duration)) return;
@@ -936,7 +906,6 @@
             probeWidths();
             setupAudio();
             applyModeUI();
-            updateSpeedUI();
             genParas();
             renderSurahs(SURAHS);
             loadHist();
@@ -946,14 +915,23 @@
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
                     if (st.playing) setWake(true);
-                    if (st.pIdx >= 0 && st.queue[st.pIdx]) {
-                        const t = st.queue[st.pIdx];
-                        const open = !$('reader-container').classList.contains('hidden');
-                        if (open && (t.sId !== st.uId || t.type !== st.uType)) {
-                            updateReaderHeader(t.sId, t.type);
-                            renderCurrentChapter(t.sId, t.type);
+                    const open = !$('reader-container').classList.contains('hidden');
+                    const track = st.bismillah ? st.queue[st.bismillah.nextIdx] : (st.pIdx >= 0 ? st.queue[st.pIdx] : null);
+                    if (track) {
+                        if (open && (track.sId !== st.uId || track.type !== st.uType)) {
+                            updateReaderHeader(track.sId, track.type);
+                            renderCurrentChapter(track.sId, track.type);
                         }
-                        if (!st.bismillah) updateUI(t, open);
+                        if (st.bismillah) {
+                            document.querySelectorAll('.v-card.active').forEach(e => e.classList.remove('active'));
+                            const el = $(st.bismillah.elId);
+                            if (el) {
+                                el.classList.add('active');
+                                if (open) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        } else {
+                            updateUI(track, open);
+                        }
                     }
                     updateSleepUI();
                 }
@@ -985,13 +963,12 @@
         function closeReader() {
             $('main-container').classList.remove('hidden');
             $('reader-container').classList.add('hidden');
-            $('header-title').textContent = 'আল কুরআন';
+            $('header-title').textContent = 'আল কুরআন অনুবাদ';
             updateBackLabel();
             loadHist();
             handleSearch($('search-input').value);
         }
 
-        // স্থায়ী ব্যাক বাটন: রিডারে থাকলে তালিকায় ফিরবে, তালিকায় থাকলে মেইন পেজে (index.html) ফিরবে
         function navigateBack() {
             const inReader = !$('reader-container').classList.contains('hidden');
             if (inReader) {
@@ -1002,15 +979,13 @@
                 closeReader();
                 return;
             }
-            // মেইন পেজে ফেরা
             const sameOriginRef = document.referrer && (() => {
                 try { return new URL(document.referrer).origin === location.origin; } catch { return false; }
             })();
             if (sameOriginRef && history.length > 1) {
                 history.back();
             } else {
-                const homeUrl = /\/pages\//i.test(location.pathname) ? '../index.html' : 'index.html';
-                window.location.href = homeUrl;
+                window.location.href = /\/pages\//i.test(location.pathname) ? '../index.html' : 'index.html';
             }
         }
 
@@ -1024,7 +999,7 @@
             if (t === 'home') { sw.classList.add('hidden'); loadHist(); }
             else {
                 sw.classList.remove('hidden');
-                si.placeholder = t === 'surah' ? 'সূরা বা নম্বর খুঁজুন (যেমন: ফাতিহা, Yasin, 36)...' : 'পারা বা সূরা খুঁজুন (যেমন: 1, 30)...';
+                si.placeholder = t === 'surah' ? 'সূরা বা নম্বর খুঁজুন (যেমন: ইয়াসীন, Yasin, 36)...' : 'পারা বা সূরা খুঁজুন (যেমন: 1, 30)...';
                 handleSearch(si.value);
             }
         }
@@ -1043,6 +1018,8 @@
 
         /* =====================================================================
            ৬. তালিকা ও রিসেন্ট রেন্ডারিং
+              - সূরা/পারা ট্যাব থেকে ক্লিক করলে সবসময় শুরু থেকে চালু হবে
+              - রিসেন্ট ট্যাব থেকে ক্লিক করলে থেমে যাওয়া আয়াত থেকে চালু হবে
            ===================================================================== */
         function genParas() {
             st.paras = PARA_RANGES.map((r, i) => {
@@ -1054,36 +1031,25 @@
 
         function renderSurahs(list) {
             const el = $('surah-list');
-            if (!list.length) return el.innerHTML = `<div class="empty">কোনো সূরা পাওয়া যায়নি</div>`;
-            const hist = store.get(HIST_KEY, []);
-            el.innerHTML = list.map(s => {
-                const sv = hist.find(x => x.id === s.id && x.type === 'surah');
-                const resumeKey = sv && sv.aNum > 1 ? sv.vKey : '';
-                return `
-                <div class="card press" onclick="openRdr(${s.id},'surah','${resumeKey}')">
+            if (!list.length) return el.innerHTML = `<div class="empty" style="grid-column:1/-1">কোনো সূরা পাওয়া যায়নি</div>`;
+            el.innerHTML = list.map(s => `
+                <div class="card press" onclick="openRdr(${s.id},'surah','')">
                     <div class="card-l">
                         <div class="num-badge num">${s.id}</div>
                         <div class="card-info">
-                            <div class="card-name-row">
-                                <span class="card-name">${s.name}</span>
-                                ${resumeKey ? `<span class="pill num">আয়াত ${sv.aNum}</span>` : ''}
-                            </div>
-                            <div class="card-sub">${s.en} · ${s.rev} · <span class="num">${s.count}</span> আয়াত</div>
+                            <div class="card-name">${s.name}</div>
+                            <div class="card-sub">${s.en} · <span class="num">${s.count}</span> আয়াত</div>
                         </div>
                     </div>
                     <span class="card-ar ar">${s.ar}</span>
-                </div>`;
-            }).join('');
+                </div>`).join('');
         }
 
         function renderParas(list) {
             const el = $('para-list');
-            if (!list.length) return el.innerHTML = `<div class="empty">কোনো পারা পাওয়া যায়নি</div>`;
-            const hist = store.get(HIST_KEY, []);
-            el.innerHTML = list.map(p => {
-                const sv = hist.find(x => x.id === p.id && x.type === 'para');
-                return `
-                <div class="card press" onclick="openRdr(${p.id},'para','${sv ? sv.vKey : ''}')">
+            if (!list.length) return el.innerHTML = `<div class="empty" style="grid-column:1/-1">কোনো পারা পাওয়া যায়নি</div>`;
+            el.innerHTML = list.map(p => `
+                <div class="card press" onclick="openRdr(${p.id},'para','')">
                     <div class="card-l">
                         <div class="num-badge num">${p.id}</div>
                         <div class="card-info">
@@ -1091,9 +1057,7 @@
                             <div class="card-sub">${p.range}</div>
                         </div>
                     </div>
-                    ${sv ? `<span class="pill">${sv.vLabel}</span>` : ''}
-                </div>`;
-            }).join('');
+                </div>`).join('');
         }
 
         function saveHist(id, type, aNum, vKey, vLabel) {
@@ -1125,13 +1089,14 @@
             $('history-list').innerHTML = hist.map(x => {
                 const it = x.type === 'surah' ? SURAHS[x.id - 1] : st.paras[x.id - 1];
                 if (!it) return '';
+                const subTxt = x.vKey ? `${x.vLabel} থেকে` : x.vLabel;
                 return `
-                <div class="card press" onclick="openRdr(${it.id},'${x.type}','${x.vKey}')">
+                <div class="card press" onclick="openRdr(${it.id},'${x.type}','${x.vKey || ''}')">
                     <div class="card-l">
                         <div class="num-badge num">${it.id}</div>
                         <div class="card-info">
                             <div class="card-name">${it.name}</div>
-                            <div class="card-sub">${x.vLabel} থেকে চালু হবে</div>
+                            <div class="card-sub">${subTxt}</div>
                         </div>
                     </div>
                     <button class="icon-btn round press" onclick="delHist(${it.id},'${x.type}',event)" aria-label="মুছুন">
@@ -1170,14 +1135,7 @@
             const m = type === 'surah' ? SURAHS[id - 1] : st.paras[id - 1];
             $('header-title').textContent = m.name;
             $('rdr-title').textContent = m.name;
-            $('rdr-sub').textContent = type === 'surah' ? `${m.en} · ${m.ar}` : m.range;
-            const r = $('rdr-rev'), c = $('rdr-cnt');
-            if (type === 'surah') {
-                r.textContent = m.rev; c.textContent = `${m.count} আয়াত`;
-                r.classList.remove('hidden'); c.classList.remove('hidden');
-            } else {
-                r.classList.add('hidden'); c.classList.add('hidden');
-            }
+            $('rdr-sub').textContent = type === 'surah' ? `${m.rev} · ${m.count} আয়াত` : m.range;
         }
 
         function renderCurrentChapter(id, type) {
@@ -1207,14 +1165,22 @@
                 try { history.pushState({ r: 1 }, ''); } catch {}
             }
 
-            const cur = st.pIdx >= 0 ? st.queue[st.pIdx] : null;
-            if (cur && cur.sId === id && cur.type === type && (!targetKey || cur.vKey === targetKey)) {
+            // বর্তমানে চলমান সূরা/পারায় পুনরায় ঢুকলে রিস্টার্ট না করে চলমান জায়গাতেই দেখাবে
+            const cur = st.bismillah ? st.queue[st.bismillah.nextIdx] : (st.pIdx >= 0 ? st.queue[st.pIdx] : null);
+            if (st.playing && cur && cur.sId === id && cur.type === type && (!targetKey || cur.vKey === targetKey)) {
                 renderCurrentChapter(id, type);
-                updateUI(cur, true);
+                if (st.bismillah) {
+                    const el = $(st.bismillah.elId);
+                    if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                } else {
+                    updateUI(cur, true);
+                }
                 return;
             }
 
-            if (!st.queue.some(v => v.sId === id && v.type === type)) {
+            if (st.queue.some(v => v.sId === id && v.type === type)) {
+                dropCompletedChapters(id, type);
+            } else {
                 st.queue = buildItems(id, type);
                 st.pIdx = -1;
             }
@@ -1224,6 +1190,7 @@
             if (idx === -1) idx = st.queue.findIndex(v => v.sId === id && v.type === type);
 
             const first = idx >= 0 ? st.queue[idx] : null;
+            // quran.gov.bd-এ সূরা তাওবা (৯) ছাড়া সব সূরার (ফাতিহাসহ) শুরুতে 1-0 হলো বিসমিল্লাহ
             if (first && first.aNum === 1 && first.chapId !== 9 && !targetKey) {
                 window.scrollTo(0, 0);
                 playBismillah(idx, `bis-${idx}`);
@@ -1242,9 +1209,8 @@
                 if (v.chapId !== lastChap) {
                     if (v.type === 'para') {
                         const ch = SURAHS[v.chapId - 1];
-                        h += `<div class="chap-div"><span>সূরা ${ch.name}</span><span class="ar" style="font-size:17px">${ch.ar}</span></div>`;
+                        h += `<div class="chap-div"><span>সূরা ${ch.name}</span><span class="ar" style="font-size:17px;line-height:1.4">${ch.ar}</span></div>`;
                     }
-                    // সূরা তাওবা (৯) ব্যতীত প্রতিটি সূরার শুরুতে অফিসিয়াল আরবি ও বাংলা বিসমিল্লাহ
                     if (v.aNum === 1 && v.chapId !== 9) {
                         const bId = `bis-${gIdx}`;
                         h += `
@@ -1263,10 +1229,7 @@
                 const lbl = v.type === 'para' ? `${v.chapId}:${v.aNum}` : `${v.aNum}`;
                 h += `
                 <div id="vc-${gIdx}" class="v-card" onclick="playTrack(${gIdx})">
-                    <div class="v-top">
-                        <span class="pill v-pill num">${lbl}</span>
-                        <svg class="v-play-ico" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </div>
+                    <span class="v-num num">${lbl}</span>
                     <div class="ar-block gov-wrap gov-ar">
                         <img src="${v.arImg}" data-k="ar" alt="" loading="lazy" onload="scaleImg(this)" onerror="imgErr(this)" class="gov-img">
                     </div>
@@ -1296,6 +1259,7 @@
             if (first > 0) {
                 st.queue = st.queue.slice(first);
                 if (st.pIdx >= first) st.pIdx -= first;
+                else st.pIdx = -1;
                 if (st.bismillah && st.bismillah.nextIdx >= first) {
                     st.bismillah.nextIdx -= first;
                     st.bismillah.elId = `bis-${st.bismillah.nextIdx}`;
@@ -1318,7 +1282,6 @@
 
         function getUpcomingUrl() {
             if (st.stepIdx + 1 < st.steps.length) return st.steps[st.stepIdx + 1].u;
-            if (st.repeat && !st.bismillah && st.steps[0]) return st.steps[0].u;
             if (st.bismillah) {
                 const nt = st.queue[st.bismillah.nextIdx];
                 return nt ? (st.mode === 'bn' ? nt.bnAud : nt.arAud) : '';
@@ -1339,17 +1302,17 @@
             const alt = altDeck();
             standbyUrl = url;
             alt.src = url;
-            alt.playbackRate = st.speed;
             alt.load();
         }
 
         function setupAudio() {
-            // ব্যাকগ্রাউন্ড অ্যাঙ্করের timeupdate স্লিপ টাইমারকে লক-স্ক্রিনেও সচল রাখে
             bgAnchor.addEventListener('timeupdate', () => { if (st.sleepEnd) checkSleep(); });
 
             decks.forEach((d, idx) => {
+                const isSilent = () => silentWavUrl && d.src === silentWavUrl;
+
                 d.addEventListener('ended', () => {
-                    if (idx !== activeIdx) return;
+                    if (idx !== activeIdx || isSilent()) return;
                     st.errors = 0;
 
                     if (st.bismillah) {
@@ -1360,18 +1323,26 @@
                         return;
                     }
                     if (st.stepIdx + 1 < st.steps.length) { st.stepIdx++; return playStep(); }
-                    if (st.repeat && st.pIdx >= 0) { st.stepIdx = 0; return playStep(); }
 
-                    if (st.sleepEndChap && st.pIdx >= 0) {
-                        const cur = st.queue[st.pIdx];
-                        const nxt = st.queue[st.pIdx + 1];
+                    // সূরা/পারা সম্পূর্ণ শেষ হলে রিসেন্টে "সম্পূর্ণ হয়েছে" সেভ হবে যাতে পরে শুরু থেকেই চালু হয়
+                    const cur = st.pIdx >= 0 ? st.queue[st.pIdx] : null;
+                    const nxt = st.pIdx >= 0 ? st.queue[st.pIdx + 1] : null;
+                    if (cur) {
+                        const sm = cur.type === 'surah' ? SURAHS[cur.sId - 1] : null;
+                        const isChapDone = cur.type === 'surah'
+                            ? ((sm && cur.aNum >= sm.count) || (nxt && nxt.sId !== cur.sId))
+                            : (!nxt || nxt.sId !== cur.sId);
+                        if (isChapDone) saveHist(cur.sId, cur.type, 1, '', 'সম্পূর্ণ হয়েছে');
+                    }
+
+                    if (st.sleepEndChap && cur) {
                         if (!nxt || cur.sId !== nxt.sId) return sleepStop();
                     }
                     playNext(false);
                 });
 
                 d.addEventListener('timeupdate', () => {
-                    if (idx !== activeIdx) return;
+                    if (idx !== activeIdx || isSilent()) return;
                     if (d.duration && !isNaN(d.duration)) {
                         const w = 100 / Math.max(1, st.steps.length);
                         $('p-fill').style.width = Math.min(100, (st.stepIdx * w) + (d.currentTime / d.duration) * w) + '%';
@@ -1380,13 +1351,12 @@
                 });
 
                 d.addEventListener('loadedmetadata', () => {
-                    if (idx !== activeIdx) return;
-                    d.playbackRate = st.speed;
+                    if (idx !== activeIdx || isSilent()) return;
                     updatePositionState(d);
                 });
 
                 d.addEventListener('error', () => {
-                    if (idx !== activeIdx || switchingDeck) return;
+                    if (idx !== activeIdx || switchingDeck || isSilent()) return;
                     const tok = st.token;
                     const step = st.steps[st.stepIdx];
                     if (!step) return;
@@ -1397,7 +1367,6 @@
                         setTimeout(() => {
                             if (st.token !== tok) return;
                             d.src = step.u;
-                            d.playbackRate = st.speed;
                             d.play().catch(() => {});
                         }, 700);
                     } else {
@@ -1418,15 +1387,14 @@
                 });
 
                 d.addEventListener('waiting', () => {
-                    if (idx !== activeIdx) return;
+                    if (idx !== activeIdx || isSilent()) return;
                     $('p-status').textContent = 'লোডিং...';
                     $('p-status').classList.remove('hidden');
                 });
 
                 d.addEventListener('playing', () => {
-                    if (idx !== activeIdx) return;
+                    if (idx !== activeIdx || isSilent()) return;
                     st.retries = 0; st.errors = 0;
-                    d.playbackRate = st.speed;
                     $('p-status').classList.add('hidden');
                     setPlayIcons(true);
                     updatePositionState(d);
@@ -1434,14 +1402,14 @@
                 });
 
                 d.addEventListener('play', () => {
-                    if (idx !== activeIdx) return;
+                    if (idx !== activeIdx || isSilent()) return;
                     st.playing = true;
                     setBgAnchor(true); setWake(true);
                     setPlayIcons(true);
                 });
 
                 d.addEventListener('pause', () => {
-                    if (idx !== activeIdx || switchingDeck || d.ended) return;
+                    if (idx !== activeIdx || switchingDeck || d.ended || isSilent()) return;
                     st.playing = false;
                     setBgAnchor(false); setWake(false);
                     setPlayIcons(false);
@@ -1476,7 +1444,7 @@
             if (!('mediaSession' in navigator)) return;
             try {
                 navigator.mediaSession.metadata = new MediaMetadata({
-                    title, artist: 'আল কুরআন', album, artwork: mediaArtwork
+                    title, artist: 'আল কুরআন অনুবাদ', album, artwork: mediaArtwork
                 });
             } catch {}
         }
@@ -1535,7 +1503,6 @@
             if (st.queue.length - st.pIdx < 25) preloadNext();
         }
 
-        // ডুয়াল-ডেক সুইচিং: স্ট্যান্ডবাই ডেকে আগে থেকে বাফার করা অডিও ০ মিলিসেকেন্ডে চালু হয়
         function playStep() {
             const s = st.steps[st.stepIdx];
             if (!s) return playNext(false);
@@ -1546,8 +1513,7 @@
             const prev = curDeck();
             let target = prev;
 
-            if (standbyUrl === s.u) {
-                // প্রিলোডেড স্ট্যান্ডবাই ডেককে সক্রিয় ডেক বানাও
+            if (standbyUrl === s.u && !altDeck().error) {
                 activeIdx = 1 - activeIdx;
                 target = curDeck();
                 standbyUrl = '';
@@ -1559,15 +1525,10 @@
             }
 
             target.volume = 1;
-            target.playbackRate = st.speed;
             const p = target.play();
             switchingDeck = false;
 
-            if (p) {
-                p.catch(err => {
-                    if (err && err.name !== 'AbortError') setPlayIcons(false);
-                });
-            }
+            if (p) p.catch(err => { if (err && err.name !== 'AbortError') setPlayIcons(false); });
             prepareStandby();
         }
 
